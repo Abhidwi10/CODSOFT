@@ -1,0 +1,7 @@
+PLAYWRIGHT EXECUTION REPORT
+==================================================
+Test Case ID: TC_001
+Scenario: Submit valid text-box details
+Status: PASS
+Details: Submitted name appeared in output.
+--------------------------------------------------

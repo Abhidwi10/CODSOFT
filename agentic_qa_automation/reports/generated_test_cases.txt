@@ -1,0 +1,72 @@
+Test Case ID: TC_ERF_001
+Scenario: Verify successful form submission with all valid details provided
+Preconditions: User is on the Employee Request Form page.
+Test Steps: ["1. Enter a valid name in the 'Employee Name' field.", "2. Enter a valid email address in the 'Employee Email' field.", "3. Select a valid option from the 'Request Type' dropdown.", '4. Upload a valid PDF file in the supporting attachment field.', "5. Click the 'Submit' button."]
+Test Data: Employee Name: 'John Doe', Employee Email: 'john.doe@example.com', Request Type: 'Hardware Request', Attachment: 'sample_document.pdf'
+Expected Result: The request is submitted successfully and a success confirmation message is displayed.
+Priority: High
+------------------------------------------------------------
+Test Case ID: TC_ERF_002
+Scenario: Verify validation error when Employee Name field is left empty
+Preconditions: User is on the Employee Request Form page.
+Test Steps: ["1. Leave the 'Employee Name' field empty.", "2. Enter a valid email in the 'Employee Email' field.", "3. Select an option from 'Request Type'.", '4. Upload a valid PDF file.', "5. Click the 'Submit' button."]
+Test Data: Employee Name: '', Employee Email: 'john.doe@example.com', Request Type: 'Leave Request', Attachment: 'sample.pdf'
+Expected Result: Form is not submitted and a validation error is displayed indicating that Employee Name is mandatory.
+Priority: High
+------------------------------------------------------------
+Test Case ID: TC_ERF_003
+Scenario: Verify validation error when Employee Email has an invalid format (missing '@')
+Preconditions: User is on the Employee Request Form page.
+Test Steps: ["1. Enter a valid name in the 'Employee Name' field.", "2. Enter an email address missing the '@' symbol in 'Employee Email'.", "3. Select an option from 'Request Type'.", '4. Upload a valid PDF file.', "5. Click the 'Submit' button."]
+Test Data: Employee Name: 'Jane Smith', Employee Email: 'janesmithexample.com', Request Type: 'Access Request', Attachment: 'sample.pdf'
+Expected Result: Form is not submitted and a validation error is displayed indicating that the email format is invalid.
+Priority: High
+------------------------------------------------------------
+Test Case ID: TC_ERF_004
+Scenario: Verify validation error when Employee Email has an invalid format (missing domain/top-level domain)
+Preconditions: User is on the Employee Request Form page.
+Test Steps: ["1. Enter a valid name in the 'Employee Name' field.", "2. Enter an email address missing the top-level domain in 'Employee Email'.", "3. Select an option from 'Request Type'.", '4. Upload a valid PDF file.', "5. Click the 'Submit' button."]
+Test Data: Employee Name: 'Jane Smith', Employee Email: 'jane@example', Request Type: 'Access Request', Attachment: 'sample.pdf'
+Expected Result: Form is not submitted and a validation error is displayed indicating that the email format is invalid.
+Priority: Medium
+------------------------------------------------------------
+Test Case ID: TC_ERF_005
+Scenario: Verify validation error when Employee Email field is left blank
+Preconditions: User is on the Employee Request Form page. Assumption: Since email must have a valid format, it is also treated as a mandatory input.
+Test Steps: ["1. Enter a valid name in the 'Employee Name' field.", "2. Leave the 'Employee Email' field blank.", "3. Select an option from 'Request Type'.", '4. Upload a valid PDF file.', "5. Click the 'Submit' button."]
+Test Data: Employee Name: 'Jane Smith', Employee Email: '', Request Type: 'Access Request', Attachment: 'sample.pdf'
+Expected Result: Form is not submitted and a validation error is displayed indicating that email is required or must be valid.
+Priority: High
+------------------------------------------------------------
+Test Case ID: TC_ERF_006
+Scenario: Verify validation error when Request Type is not selected
+Preconditions: User is on the Employee Request Form page.
+Test Steps: ["1. Enter a valid name in 'Employee Name'.", "2. Enter a valid email in 'Employee Email'.", "3. Leave 'Request Type' unselected (default placeholder).", '4. Upload a valid PDF file.', "5. Click the 'Submit' button."]
+Test Data: Employee Name: 'Alex Brown', Employee Email: 'alex.b@example.com', Request Type: 'Select an option' (none selected), Attachment: 'sample.pdf'
+Expected Result: Form is not submitted and a validation error is displayed indicating that a Request Type must be selected.
+Priority: High
+------------------------------------------------------------
+Test Case ID: TC_ERF_007
+Scenario: Verify validation error when supporting attachment is missing
+Preconditions: User is on the Employee Request Form page.
+Test Steps: ["1. Enter a valid name in 'Employee Name'.", "2. Enter a valid email in 'Employee Email'.", "3. Select an option from 'Request Type'.", '4. Do not attach any file.', "5. Click the 'Submit' button."]
+Test Data: Employee Name: 'Alex Brown', Employee Email: 'alex.b@example.com', Request Type: 'Hardware Request', Attachment: None
+Expected Result: Form is not submitted and a validation error is displayed indicating that a supporting PDF attachment is mandatory.
+Priority: High
+------------------------------------------------------------
+Test Case ID: TC_ERF_008
+Scenario: Verify validation error when an unsupported non-PDF file is attached
+Preconditions: User is on the Employee Request Form page. Assumption: Non-PDF file types are rejected per Requirement 4 specifying PDF attachment.
+Test Steps: ["1. Enter a valid name in 'Employee Name'.", "2. Enter a valid email in 'Employee Email'.", "3. Select an option from 'Request Type'.", '4. Upload a non-PDF file (e.g., .docx or .png).', "5. Click the 'Submit' button."]
+Test Data: Employee Name: 'Alex Brown', Employee Email: 'alex.b@example.com', Request Type: 'Hardware Request', Attachment: 'document.docx'
+Expected Result: File upload is rejected or a validation error is displayed indicating only PDF format is accepted.
+Priority: Medium
+------------------------------------------------------------
+Test Case ID: TC_ERF_009
+Scenario: Verify validation errors when submitting a completely empty form
+Preconditions: User is on the Employee Request Form page.
+Test Steps: ['1. Do not enter any details in the form.', "2. Click the 'Submit' button directly."]
+Test Data: All fields empty.
+Expected Result: Form is not submitted and validation error messages are displayed for all missing mandatory fields (Name, Email, Request Type, Attachment).
+Priority: High
+------------------------------------------------------------

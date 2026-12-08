@@ -1,0 +1,11 @@
+
+Feature: Employee Request Form
+
+Requirements:
+1. Employee name is mandatory.
+2. Employee email must have a valid format.
+3. Request type must be selected.
+4. Supporting PDF attachment is mandatory.
+5. The request should be submitted successfully
+   when all details are valid.
+6. Missing mandatory fields should show validation errors.
